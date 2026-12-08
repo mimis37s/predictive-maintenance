@@ -2,15 +2,14 @@
 
 A small machine-learning project that detects faulty rolling-element bearings from vibration signals. It was my first machine-learning project, built while learning Python, with the help of AI tools.
 
-<!-- Results figure: run `python make_figures.py` and upload figures/results.png, then remove these comment markers -->
-<!-- ![Results](figures/results.png) -->
+![Results](figures/results.png)
 
 ## The idea
 
 A damaged bearing vibrates differently from a healthy one: the vibration is stronger and contains sharp impacts each time a rolling element passes over the defect. If we describe each short piece of signal with a few numbers, a simple classifier can learn to tell healthy from faulty bearings.
 
 ```
-.mat recordings (vibration, 12,000 samples/s)
+.mat recordings (vibration, 12,000 samples/s for the fault files)
         |
 Split into 0.1 s windows (1,200 samples each)
         |
@@ -33,7 +32,7 @@ Windows from the same recording are very similar, so a random train/test split w
 
 Result on the held-out recordings: **504/504 windows classified correctly**.
 
-**Limitations.** The test set contains only two recordings, so this result does not show that the model generalises to other machines, loads or fault types. The model only separates healthy from faulty; it does not identify the type or size of the fault.
+**Limitations.** The test set contains only two recordings, so this result does not show that the model generalises to other machines, loads or fault types. The model only separates healthy from faulty; it does not identify the type or size of the fault. Finally, in the CWRU dataset the healthy recordings are sampled at 48 kHz while the fault recordings are sampled at 12 kHz; the scripts use 12 kHz for every file, so a healthy window covers 0.025 s instead of 0.1 s. Resampling all recordings to the same rate is the next improvement.
 
 ## Data
 
